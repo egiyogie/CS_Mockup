@@ -750,7 +750,7 @@ const AuthPage = ({ onAuth }) => {
   return (
     <div className="auth-shell"><div className="auth-bg" />
       <div className="auth-card">
-        <div className="auth-logo"><div className="auth-logo-icon">📋</div><div className="auth-logo-text">CHECKSHEET LOGBOOK - MockUp</div></div>
+        <div className="auth-logo"><div className="auth-logo-icon">📋</div><div className="auth-logo-text">CHECKSHEET LOGBOOK - MOCKUP</div></div>
         <div className="auth-h1">{mode==="login"?"Welcome back":mode==="register"?"Create account":"Reset password"}</div>
         <div className="auth-sub">{mode==="login"?"Sign in to the Production Checksheet System":mode==="register"?"Register your account to submit checksheets":"Enter your registered email address"}</div>
         {state.error && <div className="alert a-error mb16">{state.error}</div>}
@@ -806,7 +806,8 @@ const AuthPage = ({ onAuth }) => {
            <span className="auth-link" onClick={()=>setMode("login")}>← Back to login</span>}
         </div>
         <div className="demo-box">
-          egi@2026 - Mockup Login:<br/>
+          egi@2026<br/>
+          account for login: <br />
           operator1@steel.com / op123 → Operator (Pickling)<br/>
           leader@steel.com / lead123 → Team Leader<br/>
           spv@steel.com / spv123 → Supervisor<br/>
@@ -1683,17 +1684,56 @@ export default function App() {
                   : `${ROLE_LABELS[user.role]} — all routes`}
               </div>
             </div>
-            <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:10}}>
+            <div style={{marginLeft:"auto",display:"flex",alignItems:"center",gap:10,flexWrap:"wrap"}}>
               {pendingCount>0 && (
                 <div style={{background:"var(--yellow-bg)",border:"1px solid var(--yellow-bd)",borderRadius:"var(--r)",padding:"6px 12px",fontSize:12,fontWeight:600,color:"var(--yellow)"}}>
-                  ⏳ {pendingCount} pending approval
+                  ⏳ {pendingCount} pending
                 </div>
               )}
               {rejectedCount>0 && user.role==="operator" && (
                 <div style={{background:"var(--red-bg)",border:"1px solid var(--red-bd)",borderRadius:"var(--r)",padding:"6px 12px",fontSize:12,fontWeight:600,color:"var(--red)"}}>
-                  ❌ {rejectedCount} needs correction
+                  ❌ {rejectedCount} to correct
                 </div>
               )}
+              {/* User chip */}
+              <div style={{display:"flex",alignItems:"center",gap:8,background:"var(--bg3)",border:"1.5px solid var(--border2)",borderRadius:"var(--r)",padding:"5px 12px"}}>
+                <div style={{
+                  width:26,height:26,borderRadius:"50%",
+                  background:ROLE_COLORS[user.role]||"var(--accent)",
+                  display:"flex",alignItems:"center",justifyContent:"center",
+                  fontSize:10,fontWeight:700,fontFamily:"var(--mono)",color:"#fff",flexShrink:0
+                }}>{user.avatar}</div>
+                <div style={{lineHeight:1.25}}>
+                  <div style={{fontSize:12,fontWeight:700}}>{user.name}</div>
+                  <div style={{fontSize:10,color:"var(--txt2)",fontFamily:"var(--mono)"}}>{ROLE_LABELS[user.role]}</div>
+                </div>
+              </div>
+              {/* ── LOGOUT BUTTON — always visible in topbar ── */}
+              <button
+                onClick={()=>{
+                  setUser(null);
+                  setPage("dashboard");
+                  setEditing(null);
+                  setViewing(null);
+                }}
+                style={{
+                  display:"flex",alignItems:"center",gap:6,
+                  padding:"8px 14px",borderRadius:"var(--r)",
+                  background:"var(--red-bg)",
+                  border:"1.5px solid var(--red-bd)",
+                  color:"var(--red)",
+                  fontWeight:700,fontSize:13,
+                  cursor:"pointer",
+                  fontFamily:"var(--sans)",
+                  transition:"background .15s",
+                  whiteSpace:"nowrap",
+                }}
+                onMouseEnter={e=>e.currentTarget.style.background="#FECACA"}
+                onMouseLeave={e=>e.currentTarget.style.background="var(--red-bg)"}
+                title="Sign out"
+              >
+                ⏻ Sign Out
+              </button>
             </div>
           </div>
 
